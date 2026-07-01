@@ -1,0 +1,51 @@
+crazygl-hero[data-crazygl="path-text-reveal"] {
+	crazygl-stage { position: absolute; inset: 0; z-index: 0; }
+	crazygl-content {
+		position: absolute; inset: 0; z-index: 1;
+		display: flex; align-items: center; justify-content: center;
+		padding: clamp(24px, 5vw, 64px);
+		pointer-events: none;
+	}
+	.crazygl-ptr-content {
+		display: block;
+		max-width: 96%;
+		pointer-events: auto;
+	}
+	.crazygl-ptr-heading { display: block; margin: 0; padding: 0; max-width: 100%; }
+	/* Each line is its own clip-path animation root, so we let it size to
+	   its parent. The clip-path is `inset(...)` which only operates inside
+	   the element's box — if the text were allowed to overflow horizontally
+	   (white-space: pre), the overflowing letters would be cut off because
+	   the clip path can't reveal pixels outside the box. white-space: pre-
+	   wrap (set in JS) lets long lines wrap inside the box so every
+	   character sits in clip-path range. */
+	.crazygl-ptr-line {
+		will-change: clip-path;
+		display: block;
+		padding: 0 0.02em;
+	}
+}
+
+/* @keyframes must live at top level; nested inside the scoped block they
+   are silently dropped by the browser, which made the reveal "not work" —
+   the animation referenced names that didn't exist. */
+@keyframes crazygl-ptr-top {
+	from { clip-path: inset(0% 0% 100% 0%); -webkit-clip-path: inset(0% 0% 100% 0%); }
+	to   { clip-path: inset(0% 0% 0% 0%);   -webkit-clip-path: inset(0% 0% 0% 0%); }
+}
+@keyframes crazygl-ptr-bottom {
+	from { clip-path: inset(100% 0% 0% 0%); -webkit-clip-path: inset(100% 0% 0% 0%); }
+	to   { clip-path: inset(0% 0% 0% 0%);   -webkit-clip-path: inset(0% 0% 0% 0%); }
+}
+@keyframes crazygl-ptr-left {
+	from { clip-path: inset(0% 100% 0% 0%); -webkit-clip-path: inset(0% 100% 0% 0%); }
+	to   { clip-path: inset(0% 0% 0% 0%);   -webkit-clip-path: inset(0% 0% 0% 0%); }
+}
+@keyframes crazygl-ptr-right {
+	from { clip-path: inset(0% 0% 0% 100%); -webkit-clip-path: inset(0% 0% 0% 100%); }
+	to   { clip-path: inset(0% 0% 0% 0%);   -webkit-clip-path: inset(0% 0% 0% 0%); }
+}
+@keyframes crazygl-ptr-center {
+	from { clip-path: inset(50% 0% 50% 0%); -webkit-clip-path: inset(50% 0% 50% 0%); }
+	to   { clip-path: inset(0% 0% 0% 0%);   -webkit-clip-path: inset(0% 0% 0% 0%); }
+}

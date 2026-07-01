@@ -1,0 +1,238 @@
+{
+	"name": "Path Text Reveal",
+	"slug": "path-text-reveal",
+	"version": 1,
+	"description": "Multi-line heading where each line wipes in via a CSS clip-path from top, bottom, left, right, or centre \u2014 with a configurable stagger between lines.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"clip-path",
+		"reveal",
+		"typography",
+		"stagger",
+		"headline",
+		"intro"
+	],
+	"category": "Typography",
+	"featured": true,
+	"dateCreated": 1780617600000,
+	"poster": "/images/heroes/path-text-reveal.png",
+	"install": {
+		"package": "@crazygl/hero-path-text-reveal"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1200,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": false,
+		"usesWebGL": false,
+		"usesThree": false,
+		"pointerTracking": false,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"supportsImages": false,
+		"supportsTransparency": true,
+		"interactive": false,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"none"
+		],
+		"interactivity": "none"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "text",
+						"label": "Text",
+						"type": "textarea",
+						"default": "Transform your content\ninto premium narrative\nwith a single line.",
+						"description": "Each line on a separate row."
+					}
+				]
+			},
+			{
+				"label": "Reveal",
+				"fields": [
+					{
+						"id": "trigger",
+						"label": "Trigger",
+						"type": "select",
+						"default": "loop",
+						"options": [
+							{
+								"label": "Load (play once on mount)",
+								"value": "load"
+							},
+							{
+								"label": "Loop (replay every N seconds)",
+								"value": "loop"
+							}
+						],
+						"description": "How the reveal plays. Load fires once; loop replays on an interval."
+					},
+					{
+						"id": "direction",
+						"label": "Direction",
+						"type": "select",
+						"default": "bottom",
+						"options": [
+							{
+								"label": "From top",
+								"value": "top"
+							},
+							{
+								"label": "From bottom",
+								"value": "bottom"
+							},
+							{
+								"label": "From left",
+								"value": "left"
+							},
+							{
+								"label": "From right",
+								"value": "right"
+							},
+							{
+								"label": "From centre (outward)",
+								"value": "center"
+							}
+						]
+					},
+					{
+						"id": "duration",
+						"label": "Duration",
+						"type": "slider",
+						"default": 0.8,
+						"min": 0.2,
+						"max": 2.5,
+						"step": 0.05,
+						"unit": "s",
+						"description": "Per-line reveal length."
+					},
+					{
+						"id": "staggerDelay",
+						"label": "Stagger delay",
+						"type": "slider",
+						"default": 0.15,
+						"min": 0,
+						"max": 0.5,
+						"step": 0.01,
+						"unit": "s"
+					},
+					{
+						"id": "loopInterval",
+						"label": "Loop every",
+						"type": "slider",
+						"default": 6,
+						"min": 1,
+						"max": 30,
+						"step": 0.5,
+						"unit": "s",
+						"description": "Replay the reveal every N seconds.",
+						"showWhen": {
+							"trigger": "loop"
+						}
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "textColor",
+						"label": "Text colour",
+						"type": "color",
+						"default": "#0c0c10"
+					},
+					{
+						"id": "textAlign",
+						"label": "Alignment",
+						"type": "select",
+						"default": "center",
+						"options": [
+							{
+								"label": "Left",
+								"value": "left"
+							},
+							{
+								"label": "Center",
+								"value": "center"
+							},
+							{
+								"label": "Right",
+								"value": "right"
+							}
+						]
+					},
+					{
+						"id": "fontSize",
+						"label": "Font size",
+						"type": "slider",
+						"default": 76,
+						"min": 24,
+						"max": 200,
+						"step": 1,
+						"unit": "px"
+					},
+					{
+						"id": "lineHeight",
+						"label": "Line height",
+						"type": "slider",
+						"default": 1.1,
+						"min": 0.9,
+						"max": 1.6,
+						"step": 0.02
+					},
+					{
+						"id": "letterSpacing",
+						"label": "Letter spacing",
+						"type": "slider",
+						"default": -0.01,
+						"min": -0.05,
+						"max": 0.2,
+						"step": 0.005,
+						"unit": "em"
+					},
+					{
+						"id": "headingFontFamily",
+						"label": "Heading font",
+						"type": "font",
+						"default": "Inter"
+					},
+					{
+						"id": "headingFontWeight",
+						"label": "Heading weight",
+						"type": "slider",
+						"default": 700,
+						"min": 100,
+						"max": 900,
+						"step": 100
+					}
+				]
+			},
+			{
+				"label": "Backdrop",
+				"fields": [
+					{
+						"id": "transparentBackground",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false
+					},
+					{
+						"id": "bgColor",
+						"label": "Background colour",
+						"type": "color",
+						"default": "#f4ede0"
+					}
+				]
+			}
+		]
+	}
+}
